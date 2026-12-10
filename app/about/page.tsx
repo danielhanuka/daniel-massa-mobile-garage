@@ -289,7 +289,7 @@ export default function AboutPage() {
       <section aria-labelledby="about-cta" className="mx-auto max-w-content px-gutter py-9">
         <div className="flex flex-col gap-5 bg-paper-2 p-6 shadow-lift-3 md:flex-row md:items-center md:justify-between md:p-8">
           <h2 id="about-cta" className="max-w-measure font-display text-3xl leading-display text-ink">
-            שיחה אחת, ואני בדרך
+            שמור את המספר. יום אחד תודה לי.
           </h2>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <CallButton source="about" size="lg" showNumber />

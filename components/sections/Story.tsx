@@ -85,11 +85,11 @@ export function Story() {
               <blockquote className="font-serif text-2xl leading-tight font-medium text-white md:text-3xl">
                 <p>
                   <span aria-hidden="true" className="text-signal">
-                    ”
+                    &quot;
                   </span>
                   {QUOTE}
                   <span aria-hidden="true" className="text-signal">
-                    “
+                    &quot;
                   </span>
                 </p>
               </blockquote>

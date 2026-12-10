@@ -39,7 +39,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-title"
-      className="relative bg-paper py-9 rule-t rule-b md:py-10"
+      className="relative bg-paper py-9 rule-b rule-t md:py-10"
       style={{ backgroundImage: textureUrl("paper-graph") }}
     >
       <div className="mx-auto flex max-w-content flex-col gap-8 px-gutter">

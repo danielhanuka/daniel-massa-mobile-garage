@@ -45,9 +45,7 @@ function art(slug: ServiceSlug) {
 }
 
 export function WhatHappened() {
-  const faults = [...pickerServices].sort(
-    (a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug),
-  );
+  const faults = [...pickerServices].sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
   const items: TabItem[] = faults.map((service) => {
     const image = art(service.slug);
@@ -76,7 +74,7 @@ export function WhatHappened() {
             height={image.height}
             alt=""
             sizes="(min-width: 48rem) 10rem, 6rem"
-            className="order-last w-9 justify-self-end -rotate-tilt-2 md:order-none md:col-span-3 md:w-full md:justify-self-center"
+            className="order-last w-9 -rotate-tilt-2 justify-self-end md:order-none md:col-span-3 md:w-full md:justify-self-center"
           />
           <div className="flex flex-col items-start gap-4 md:col-span-9">
             <h3 className="font-display text-2xl leading-display font-bold text-ink">
