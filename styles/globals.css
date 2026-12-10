@@ -10,12 +10,17 @@
  * Utility reference: docs/09-dev-conventions.md
  */
 
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./tokens.css";
+
+/* Only scan code for class names (not docs/, content/ or node_modules/). */
+@source "../app";
+@source "../components";
+@source "../lib";
 
 /* `inline`: utilities read the token variables directly (var(--paper) …),
    so the values stay live (reduced-motion overrides in tokens.css apply). */
-@theme inline {
+@theme inline reference {
   /* ---- Colour: bg-*, text-*, border-*, fill-*, outline-* … ---- */
   --color-*: initial;
   --color-paper: var(--paper);
