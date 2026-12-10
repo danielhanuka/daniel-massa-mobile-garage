@@ -48,7 +48,11 @@ const layerVariants: Variants = {
             delay: duration.stagger * order,
             duration: duration.enter,
             ease: ease.paper,
-            opacity: { delay: duration.stagger * order, duration: duration.hover, ease: ease.press },
+            opacity: {
+              delay: duration.stagger * order,
+              duration: duration.hover,
+              ease: ease.press,
+            },
           },
         },
 };

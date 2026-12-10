@@ -72,6 +72,27 @@ const control = cx(
   "disabled:cursor-not-allowed disabled:border-dashed disabled:bg-paper disabled:text-ink-soft",
 );
 
+/* The DOM attributes left once FormField's own props are taken out. */
+const BASE_KEYS = [
+  "as",
+  "label",
+  "name",
+  "id",
+  "hint",
+  "error",
+  "number",
+  "required",
+  "disabled",
+  "className",
+] as const;
+type BaseKey = (typeof BASE_KEYS)[number];
+
+function omitBase<T extends BaseProps>(props: T): Omit<T, BaseKey> {
+  const attrs: Record<string, unknown> = { ...props };
+  for (const key of BASE_KEYS) delete attrs[key];
+  return attrs as Omit<T, BaseKey>;
+}
+
 /* Small rubber stamp: double ring with an exclamation mark. */
 function ErrorStamp() {
   return (
@@ -124,20 +145,7 @@ export function FormField(props: FormFieldProps) {
 
   let field: ReactNode;
   if (props.as === "textarea") {
-    const {
-      as: _as,
-      label: _l,
-      name: _n,
-      id: _i,
-      hint: _h,
-      error: _e,
-      number: _num,
-      required: _r,
-      disabled: _d,
-      className: _c,
-      rows = 4,
-      ...rest
-    } = props;
+    const { rows = 4, ...rest } = omitBase(props);
     field = (
       <textarea
         {...rest}
@@ -148,20 +156,7 @@ export function FormField(props: FormFieldProps) {
       />
     );
   } else if (props.as === "select") {
-    const {
-      as: _as,
-      label: _l,
-      name: _n,
-      id: _i,
-      hint: _h,
-      error: _e,
-      number: _num,
-      required: _r,
-      disabled: _d,
-      className: _c,
-      children,
-      ...rest
-    } = props;
+    const { children, ...rest } = omitBase(props);
     field = (
       <>
         <select
@@ -183,20 +178,7 @@ export function FormField(props: FormFieldProps) {
       </>
     );
   } else {
-    const {
-      as: _as,
-      label: _l,
-      name: _n,
-      id: _i,
-      hint: _h,
-      error: _e,
-      number: _num,
-      required: _r,
-      disabled: _d,
-      className: _c,
-      type = "text",
-      ...rest
-    } = props;
+    const { type = "text", ...rest } = omitBase(props);
     const tel = type === "tel";
     field = (
       <input

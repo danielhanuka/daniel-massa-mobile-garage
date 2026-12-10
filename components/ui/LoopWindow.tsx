@@ -42,8 +42,7 @@ export type LoopWindowProps = {
 
 /* Window shapes (geometry, not tokens): chamfered slide window, bulging CRT screen. */
 const WINDOW = {
-  slide:
-    "[clip-path:polygon(3%_0,97%_0,100%_4%,100%_96%,97%_100%,3%_100%,0_96%,0_4%)]",
+  slide: "[clip-path:polygon(3%_0,97%_0,100%_4%,100%_96%,97%_100%,3%_100%,0_96%,0_4%)]",
   tv: "[clip-path:polygon(8%_1.5%,30%_0.4%,50%_0%,70%_0.4%,92%_1.5%,97.5%_4%,99.4%_12%,100%_30%,100%_70%,99.4%_88%,97.5%_96%,92%_98.5%,70%_99.6%,50%_100%,30%_99.6%,8%_98.5%,2.5%_96%,0.6%_88%,0%_70%,0%_30%,0.6%_12%,2.5%_4%)]",
 } as const;
 
@@ -174,7 +173,11 @@ export function LoopWindow({
     windowContent = (
       <>
         {/* Sizer keeps the box stable before the video has metadata. */}
-        <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full bg-kraft" aria-hidden="true" />
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="block h-auto w-full bg-kraft"
+          aria-hidden="true"
+        />
         <video
           ref={videoRef}
           className="absolute inset-0 size-full object-cover"
@@ -212,11 +215,21 @@ export function LoopWindow({
 
   return (
     <figure className={cx("relative", className)}>
-      <div ref={ref} className={cx("relative p-4 pb-2 shadow-lift-2", mount, shape === "tv" ? "rounded-paper" : "")}>
+      <div
+        ref={ref}
+        className={cx(
+          "relative p-4 pb-2 shadow-lift-2",
+          mount,
+          shape === "tv" ? "rounded-paper" : "",
+        )}
+      >
         {/* die-cut window: the mount's cut edge throws a thin shadow on the picture (light from above) */}
         <div className={cx("relative overflow-hidden", WINDOW[shape])}>
           {windowContent}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-ink/25" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-ink/25"
+          />
         </div>
 
         {/* mount strip: typed label + controls, on paper, never over the picture */}

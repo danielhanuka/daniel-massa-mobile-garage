@@ -65,7 +65,15 @@ function Pin() {
     >
       <ellipse cx="15" cy="22" rx="8" ry="4" className="fill-ink" opacity="0.18" />
       <circle cx="14" cy="13" r="10" className="fill-signal" />
-      <circle cx="14" cy="13" r="10" fill="none" className="stroke-ink" strokeWidth="1.5" opacity="0.35" />
+      <circle
+        cx="14"
+        cy="13"
+        r="10"
+        fill="none"
+        className="stroke-ink"
+        strokeWidth="1.5"
+        opacity="0.35"
+      />
       <circle cx="10.5" cy="9.5" r="3" className="fill-paper" opacity="0.7" />
     </svg>
   );
@@ -75,7 +83,11 @@ function Pin() {
 function Lines() {
   const id = `review-lines-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
-    <svg aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-0 size-full text-petrol">
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      className="pointer-events-none absolute inset-0 size-full text-petrol"
+    >
       <defs>
         <pattern id={id} width="8" height="1.6em" patternUnits="userSpaceOnUse">
           <rect y="1.42em" width="8" height="1" fill="currentColor" opacity="0.28" />
@@ -121,15 +133,15 @@ export function ReviewNote({ review, variant, tilt = 0, className }: ReviewNoteP
   if (style === "receipt") {
     return (
       <figure className={cx("relative w-full max-w-measure shadow-lift-1", TILT[tilt], className)}>
-        <div className={cx("bg-white px-5 pb-7 pt-5 text-ink", ZIGZAG)}>
-          <div className="flex items-baseline justify-between gap-3 font-label text-xs tracking-label rule-dashed-b pb-2">
+        <div className={cx("bg-white px-5 pt-5 pb-7 text-ink", ZIGZAG)}>
+          <div className="flex items-baseline justify-between gap-3 pb-2 font-label text-xs tracking-label rule-dashed-b">
             <span className="font-bold">קבלה</span>
             {shortDate(review.date) && <bdi>{shortDate(review.date)}</bdi>}
           </div>
           <blockquote className="py-4 font-serif text-lg leading-body">
             <p>{`"${text}"`}</p>
           </blockquote>
-          <Attribution review={review} className="rule-dashed-t pt-3" />
+          <Attribution review={review} className="pt-3 rule-dashed-t" />
         </div>
       </figure>
     );
@@ -153,7 +165,7 @@ export function ReviewNote({ review, variant, tilt = 0, className }: ReviewNoteP
           cut={2}
         />
         <FrameTape className="inset-x-0 -top-3 mx-auto rotate-tilt-2" />
-        <div className="relative -mt-5 ms-5 bg-paper px-4 py-3 shadow-lift-2 rule">
+        <div className="relative ms-5 -mt-5 bg-paper px-4 py-3 shadow-lift-2 rule">
           <blockquote className="font-serif text-base leading-body">
             <p>{`"${text}"`}</p>
           </blockquote>
@@ -167,7 +179,7 @@ export function ReviewNote({ review, variant, tilt = 0, className }: ReviewNoteP
   return (
     <figure className={cx("relative w-full max-w-measure", TILT[tilt], className)}>
       <Pin />
-      <div className="relative bg-paper px-5 pb-5 pt-6 text-ink shadow-lift-2">
+      <div className="relative bg-paper px-5 pt-6 pb-5 text-ink shadow-lift-2">
         {/* red margin line on the inline-start side, like a school notebook in Hebrew */}
         <span aria-hidden="true" className="absolute inset-y-0 start-4 w-px bg-signal opacity-60" />
         <blockquote className="relative ps-4 font-serif text-lg leading-body">

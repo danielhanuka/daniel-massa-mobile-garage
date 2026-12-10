@@ -1,3 +1,5 @@
-DEMO ONLY. Abstract paper-cut shapes used by /styleguide to demonstrate the
-PhotoFrame colour reveal. They are not photos of real work: never use them on
-a public page. Delete this folder once real photos exist.
+DEMO ONLY. Abstract paper-cut shapes (car.svg, van.svg, motorcycle.svg) and a
+3-second test loop made from car.svg (loop.webm, loop.mp4, loop-poster.jpg),
+used by /styleguide to demonstrate PhotoFrame and LoopWindow. They are not
+photos or videos of real work: never use them on a public page. Delete this
+folder once real media exists.
