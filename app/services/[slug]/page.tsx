@@ -29,7 +29,8 @@ import { Parallax } from "@/components/motion/Parallax";
 /** Honest descriptions of the temporary mood photos (what is seen, no people named). */
 const PHOTO_ALT: Record<ServiceSlug, string> = {
   battery: "ידיים בכפפות עבודה מחברות כבל התנעה אדום למצבר, מתחת למכסה מנוע פתוח",
-  "mobile-garage": "רכב עבודה עם דלתות אחוריות פתוחות ומדפי כלים וציוד בפנים, חונה ליד בניין מגורים",
+  "mobile-garage":
+    "רכב עבודה עם דלתות אחוריות פתוחות ומדפי כלים וציוד בפנים, חונה ליד בניין מגורים",
   puncture: "ידיים מתקנות נקב בצמיג של רכב שמורם על ג'ק",
   "wheel-change": "מפתח צלב על ברגי גלגל של רכב מורם, וגלגל נוסף מונח לידו בשולי הכביש",
   diagnostics: "יד מחזיקה מכשיר אבחון שמחובר בכבל לשקע מתחת להגה",
@@ -97,7 +98,10 @@ function Cover({ service, page }: Props) {
       <div className="relative z-raised lg:col-span-8">
         <div className="relative rounded-paper bg-paper-2 p-5 pt-6 shadow-lift-3 rule-thick md:p-7">
           <Tape position="top-start" size="lg" />
-          <nav aria-label="מיקום באתר" className="mb-5 flex flex-wrap items-center gap-2 pb-3 rule-dashed-b">
+          <nav
+            aria-label="מיקום באתר"
+            className="mb-5 flex flex-wrap items-center gap-2 pb-3 rule-dashed-b"
+          >
             <Link
               href="/services"
               className="inline-flex min-h-touch items-center font-label text-xs font-bold tracking-label text-link"
@@ -128,7 +132,7 @@ function Cover({ service, page }: Props) {
         </div>
       </div>
 
-      <div className="relative -mt-9 ms-auto w-9 sm:w-10 lg:col-span-4 lg:mt-0 lg:ms-0 lg:w-full">
+      <div className="relative ms-auto -mt-9 w-9 sm:w-10 lg:col-span-4 lg:ms-0 lg:mt-0 lg:w-full">
         <Parallax height={2}>
           <Image
             src={art.src}
@@ -150,8 +154,21 @@ function Cover({ service, page }: Props) {
 
 function TickBox() {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" className="mt-1 size-5 shrink-0 overflow-visible">
-      <rect x="2" y="2" width="16" height="16" fill="none" className="stroke-ink" strokeWidth={1.8} />
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false"
+      className="mt-1 size-5 shrink-0 overflow-visible"
+    >
+      <rect
+        x="2"
+        y="2"
+        width="16"
+        height="16"
+        fill="none"
+        className="stroke-ink"
+        strokeWidth={1.8}
+      />
       <path
         d="M4.5 10.5 L8.5 15 L19 1.5"
         fill="none"
@@ -191,7 +208,10 @@ function WhenSection({ service, page }: Props) {
             <p className="mt-3 text-sm leading-body text-ink-soft">{page.signsNote}</p>
             <ul className="mt-5 flex flex-col gap-3">
               {service.signs.map((sign) => (
-                <li key={sign} className="flex items-start gap-3 bg-paper/80 py-1 text-base leading-tight font-medium text-ink">
+                <li
+                  key={sign}
+                  className="flex items-start gap-3 bg-paper/80 py-1 text-base leading-tight font-medium text-ink"
+                >
                   <TickBox />
                   <span>{sign}</span>
                 </li>
@@ -216,7 +236,7 @@ function StepsSection({ service, page }: Props) {
   return (
     <section
       aria-labelledby={headingId}
-      className="bg-paper-2 py-9 rule-t rule-b"
+      className="bg-paper-2 py-9 rule-b rule-t"
       style={{ backgroundImage: textureUrl("paper-graph") }}
     >
       <div className="mx-auto max-w-content px-gutter">
@@ -315,7 +335,7 @@ function UntilSection({ service, page }: Props) {
             holder="corners"
             tilt={2}
             lift={2}
-            cut={(Number(service.number) % 3) + 1 as 1 | 2 | 3}
+            cut={((Number(service.number) % 3) + 1) as 1 | 2 | 3}
           />
         </div>
       </div>
@@ -341,7 +361,11 @@ function FaqSection({ service, page }: Props) {
         />
         <Drawer
           className="mt-6"
-          items={page.faq.map((f, i) => ({ id: `${service.slug}-q${i}`, title: f.q, content: f.a }))}
+          items={page.faq.map((f, i) => ({
+            id: `${service.slug}-q${i}`,
+            title: f.q,
+            content: f.a,
+          }))}
         />
       </div>
     </section>
