@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Service } from "@/lib/content";
 import { cx, tiltClass, type Tilt } from "@/components/ui/Sticker";
@@ -25,6 +26,10 @@ type JobCardProps = {
   /** Default `/services/<slug>`. */
   href?: string;
   className?: string;
+  /** Optional paper-cut illustration beside the title (decorative). */
+  illustration?: { src: string; width: number; height: number };
+  /** next/image sizes for the illustration. */
+  illustrationSizes?: string;
 };
 
 function PunchHole() {
@@ -120,6 +125,8 @@ export function JobCard({
   headingLevel: Heading = "h3",
   href,
   className,
+  illustration,
+  illustrationSizes,
 }: JobCardProps) {
   const featured = (variant ?? (service.featured ? "featured" : "regular")) === "featured";
   const link = href ?? `/services/${service.slug}`;
@@ -165,19 +172,34 @@ export function JobCard({
           </p>
         </div>
 
-        <Heading
-          className={cx(
-            "font-display leading-display font-bold",
-            featured ? "text-3xl" : "text-2xl",
-          )}
-        >
-          <Link
-            href={link}
-            className="text-ink no-underline after:absolute after:inset-0 after:z-raised after:content-['']"
+        <div className="flex items-start gap-3">
+          <Heading
+            className={cx(
+              "flex-1 font-display leading-display font-bold",
+              featured ? "text-3xl" : "text-2xl",
+            )}
           >
-            {service.title}
-          </Link>
-        </Heading>
+            <Link
+              href={link}
+              className="text-ink no-underline after:absolute after:inset-0 after:z-raised after:content-['']"
+            >
+              {service.title}
+            </Link>
+          </Heading>
+          {illustration && (
+            <Image
+              src={illustration.src}
+              width={illustration.width}
+              height={illustration.height}
+              alt=""
+              sizes={illustrationSizes ?? (featured ? "8rem" : "4rem")}
+              className={cx(
+                "pointer-events-none -mt-3 h-auto shrink-0 -rotate-tilt-2 transition-transform duration-hover ease-paper group-hover:rotate-tilt-1 motion-reduce:transition-none",
+                featured ? "w-9 lg:w-10" : "w-8",
+              )}
+            />
+          )}
+        </div>
 
         <p className={cx("leading-body", featured ? "text-base" : "text-sm")}>{service.cardLine}</p>
 
