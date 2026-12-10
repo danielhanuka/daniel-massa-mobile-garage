@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint && npm run check:tokens",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "check:tokens": "cmp -s design/tokens.css styles/tokens.css || (echo \"styles/tokens.css and design/tokens.css differ: edit design/tokens.css, then cp design/tokens.css styles/tokens.css\" && exit 1)"
   },
   "dependencies": {
     "motion": "^15.0.2",

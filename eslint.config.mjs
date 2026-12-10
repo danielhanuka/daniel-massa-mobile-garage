@@ -15,7 +15,8 @@ const PHYSICAL_DIRECTION =
 const RAW_ARBITRARY_VALUE = "/-\\[[^\\]]*(#[0-9a-fA-F]|\\d(px|rem|em|ms|s|deg|vh|vw|dvh|%))/";
 
 const message = {
-  physical: "RTL: use logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start/text-end), not left/right.",
+  physical:
+    "RTL: use logical utilities (ms-/me-/ps-/pe-/start-/end-/text-start/text-end), not left/right.",
   raw: "Tokens only: no raw values in arbitrary classes. Use a token utility or prop-(--token).",
 };
 

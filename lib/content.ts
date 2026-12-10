@@ -168,7 +168,9 @@ export function containsMissing(value: string | null | undefined): boolean {
 }
 
 /** FAQ items whose question and answer are complete (no placeholders). */
-export const completeFaq = faq.filter((item) => !containsMissing(item.q) && !containsMissing(item.a));
+export const completeFaq = faq.filter(
+  (item) => !containsMissing(item.q) && !containsMissing(item.a),
+);
 
 /** Public URL for a media path stored in JSON ("media/x.jpg" → "/media/x.jpg"). */
 export function mediaSrc(path: string): string {
