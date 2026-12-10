@@ -1,0 +1,226 @@
+/*
+ * Global styles + Tailwind v4 theme.
+ *
+ * Every value comes from ./tokens.css (the design tokens). The @theme block
+ * below only maps token variables to Tailwind utility names; it never holds a
+ * raw value. Tailwind's default palette, spacing scale, type scale, radii,
+ * shadows and easings are switched off, so an off-token class such as
+ * `bg-red-500`, `p-5.5` or `shadow-lg` simply generates no CSS.
+ *
+ * Utility reference: docs/09-dev-conventions.md
+ */
+
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* `inline`: utilities read the token variables directly (var(--paper) …),
+   so the values stay live (reduced-motion overrides in tokens.css apply). */
+@theme inline {
+  /* ---- Colour: bg-*, text-*, border-*, fill-*, outline-* … ---- */
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-kraft: var(--kraft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-signal: var(--signal);
+  --color-volt: var(--volt);
+  --color-petrol: var(--petrol);
+  --color-mint: var(--mint);
+  --color-white: var(--white);
+  --color-whatsapp: var(--whatsapp);
+  /* semantic aliases */
+  --color-bg: var(--bg);
+  --color-muted: var(--text-muted);
+  --color-action: var(--action);
+  --color-action-text: var(--action-text);
+  --color-link: var(--link);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+
+  /* ---- Font families: font-display, font-body, font-serif, font-label ---- */
+  --font-*: initial;
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-serif: var(--font-serif);
+  --font-label: var(--font-label);
+  /* Only the weights we actually load (see lib/fonts.ts). */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --default-font-family: var(--font-body);
+
+  /* ---- Type scale: text-xs … text-3xl, text-hero, text-phone ---- */
+  --text-*: initial;
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
+  --text-3xl: var(--text-3xl);
+  --text-hero: var(--text-hero);
+  --text-hero--line-height: var(--leading-display);
+  --text-phone: var(--text-phone);
+
+  /* ---- Leading / tracking: leading-display|tight|body, tracking-label ---- */
+  --leading-*: initial;
+  --leading-display: var(--leading-display);
+  --leading-tight: var(--leading-tight);
+  --leading-body: var(--leading-body);
+  --tracking-*: initial;
+  --tracking-label: var(--tracking-label);
+
+  /* ---- Spacing: p-1 … p-10, gap-*, m-*, inset-*, w-*, h-* …
+     The numbers ARE the token numbers (p-5 = --space-5 = 1.5rem).
+     No base multiplier, so off-scale numbers (p-11, p-2.5) do not exist. ---- */
+  --spacing: initial;
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-gutter: var(--page-gutter);
+  --spacing-touch: var(--touch-min);
+  --spacing-header: var(--header-h);
+  --spacing-emergency: var(--emergency-bar-h);
+
+  /* ---- Widths: max-w-content, max-w-measure ---- */
+  --container-*: initial;
+  --container-content: var(--content-max);
+  --container-measure: var(--measure);
+
+  /* ---- Radii: rounded-paper, rounded-sticker (+ built-in rounded-none) ---- */
+  --radius-*: initial;
+  --radius-paper: var(--radius-paper);
+  --radius-sticker: var(--radius-sticker);
+
+  /* ---- Shadows: shadow-lift-0 … shadow-lift-4, shadow-sticker(-hover) ---- */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --shadow-lift-0: var(--lift-0);
+  --shadow-lift-1: var(--lift-1);
+  --shadow-lift-2: var(--lift-2);
+  --shadow-lift-3: var(--lift-3);
+  --shadow-lift-4: var(--lift-4);
+  --shadow-sticker: var(--sticker-shadow);
+  --shadow-sticker-hover: var(--sticker-shadow-hover);
+
+  /* ---- Tilt: rotate-tilt-1|2|3, -rotate-tilt-1 … ---- */
+  --rotate-tilt-1: var(--tilt-1);
+  --rotate-tilt-2: var(--tilt-2);
+  --rotate-tilt-3: var(--tilt-3);
+
+  /* ---- Motion: ease-paper|press|fold, duration-press|hover|enter|fold,
+     delay-stagger ---- */
+  --ease-*: initial;
+  --ease-paper: var(--ease-paper);
+  --ease-press: var(--ease-press);
+  --ease-fold: var(--ease-fold);
+  --transition-duration-press: var(--dur-press);
+  --transition-duration-hover: var(--dur-hover);
+  --transition-duration-enter: var(--dur-enter);
+  --transition-duration-fold: var(--dur-fold);
+  --transition-delay-stagger: var(--stagger);
+  --default-transition-duration: var(--dur-hover);
+  --default-transition-timing-function: var(--ease-press);
+
+  /* ---- Z layers: z-page|raised|tabs|header|emergency|drawer ---- */
+  --z-index-page: var(--z-page);
+  --z-index-raised: var(--z-raised);
+  --z-index-tabs: var(--z-tabs);
+  --z-index-header: var(--z-header);
+  --z-index-emergency: var(--z-emergency);
+  --z-index-drawer: var(--z-drawer);
+
+  /* Unused default namespaces that would otherwise invite raw values. */
+  --blur-*: initial;
+  --animate-*: initial;
+  --perspective-*: initial;
+  --aspect-*: initial;
+}
+
+/* ---- Rules (borders) from --rule / --rule-thick / --rule-dashed ----
+   Logical sides only: -t = block-start, -b = block-end,
+   -s = inline-start (right in RTL), -e = inline-end. */
+@utility rule {
+  border: var(--rule);
+}
+@utility rule-thick {
+  border: var(--rule-thick);
+}
+@utility rule-dashed {
+  border: var(--rule-dashed);
+}
+@utility rule-t {
+  border-block-start: var(--rule);
+}
+@utility rule-b {
+  border-block-end: var(--rule);
+}
+@utility rule-s {
+  border-inline-start: var(--rule);
+}
+@utility rule-e {
+  border-inline-end: var(--rule);
+}
+@utility rule-dashed-t {
+  border-block-start: var(--rule-dashed);
+}
+@utility rule-dashed-b {
+  border-block-end: var(--rule-dashed);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--link);
+  }
+}
+
+/* Skip link: visually hidden until focused (see app/layout.tsx). */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-drawer);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-4);
+  background-color: var(--ink);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: var(--radius-paper);
+  transform: translateY(calc(-100% - var(--space-4)));
+  transition: transform var(--dur-press) var(--ease-press);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
