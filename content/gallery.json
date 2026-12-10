@@ -1,0 +1,16 @@
+{
+  "_howTo": "פריט לכל תצלום או לופ. type: photo או loop. category: cars / motorcycles / classics / field. bw: נתיב לגרסת שחור-לבן (אופציונלי, לחשיפת צבע). featured: true מציג בעמוד הבית.",
+  "_example": {
+    "type": "photo",
+    "src": "media/photos-color/car-01.jpg",
+    "bw": "media/photos-bw/car-01.jpg",
+    "poster": null,
+    "category": "classics",
+    "model": "דגם",
+    "year": "שנה",
+    "work": "מה נעשה",
+    "alt": "תיאור של מה שרואים בתצלום",
+    "featured": true
+  },
+  "items": []
+}

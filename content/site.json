@@ -1,0 +1,30 @@
+{
+  "businessName": "[למלא: שם העסק]",
+  "tagline": "חילוץ דרכים ומוסך נייד",
+  "owner": "דניאל",
+  "ownerTitle": "מכונאי מוסמך · חשמל, מיזוג ומכונאות · דור שלישי במקצוע",
+  "phoneDisplay": "[למלא: טלפון לתצוגה, למשל 050-0000000]",
+  "phoneE164": "[למלא: טלפון בפורמט בינלאומי, למשל +972500000000]",
+  "whatsappE164": "[למלא: מספר וואטסאפ בפורמט בינלאומי, בלי +]",
+  "email": "[למלא: מייל]",
+  "serviceArea": "[למלא: אזור שירות]",
+  "serviceAreaList": [],
+  "hours": "[למלא: שעות פעילות]",
+  "openingHours": [],
+  "domain": "[למלא: דומיין]",
+  "social": {
+    "googleBusiness": "",
+    "googleReviewLink": "",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "whatsappSuffix": "אשלח מיקום בהודעה הבאה.",
+  "nav": [
+    { "label": "שירותים", "href": "/services" },
+    { "label": "הסיפור", "href": "/about" },
+    { "label": "גלריה", "href": "/gallery" },
+    { "label": "ביקורות", "href": "/#reviews" },
+    { "label": "קשר", "href": "/contact" }
+  ]
+}
