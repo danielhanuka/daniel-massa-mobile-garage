@@ -97,17 +97,18 @@ const shape: Record<IndexTabOrientation, string> = {
   ),
 };
 
-/* Inactive tabs are pushed toward the page; hover/keyboard focus lifts them. */
+/* Inactive tabs are pushed toward the page; hover/keyboard focus lifts them.
+   The active tab rises one step further out ("elongated"). */
 const offset: Record<IndexTabOrientation, { active: string; inactive: string }> = {
   horizontal: {
-    active: "translate-y-0",
-    inactive: "translate-y-2 hover:translate-y-1 focus-visible:translate-y-1",
+    active: "-translate-y-1",
+    inactive: "translate-y-1 hover:translate-y-0 focus-visible:translate-y-0",
   },
   vertical: {
-    active: "translate-x-0",
+    active: "rtl:translate-x-1 ltr:-translate-x-1",
     inactive: cx(
-      "rtl:-translate-x-2 rtl:hover:-translate-x-1 rtl:focus-visible:-translate-x-1",
-      "ltr:translate-x-2 ltr:hover:translate-x-1 ltr:focus-visible:translate-x-1",
+      "rtl:-translate-x-1 rtl:hover:translate-x-0 rtl:focus-visible:translate-x-0",
+      "ltr:translate-x-1 ltr:hover:translate-x-0 ltr:focus-visible:translate-x-0",
     ),
   },
 };
@@ -131,9 +132,10 @@ const stripPos: Record<IndexTabOrientation, string> = {
 };
 
 const box: Record<IndexTabOrientation, string> = {
-  // pb-4: the lower part of the tab tucks under the sheet in Tabs.
-  horizontal: "min-h-touch justify-center px-6 pt-3 pb-4",
-  vertical: "min-h-touch w-full justify-start ps-5 pe-6 py-3",
+  // The page-side padding (pb-5 / pe-6) is the part that tucks under the
+  // sheet in Tabs; what stays visible is still ≥ 44px tall.
+  horizontal: "min-h-touch justify-center px-5 pt-4 pb-5",
+  vertical: "min-h-touch w-full justify-start ps-5 pe-7 py-3",
 };
 
 export function IndexTab(props: IndexTabProps) {
