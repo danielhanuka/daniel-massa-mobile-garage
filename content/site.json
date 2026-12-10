@@ -3,9 +3,9 @@
   "tagline": "חילוץ דרכים ומוסך נייד",
   "owner": "דניאל",
   "ownerTitle": "מכונאי מוסמך · חשמל, מיזוג ומכונאות · דור שלישי במקצוע",
-  "phoneDisplay": "[למלא: טלפון לתצוגה, למשל 050-0000000]",
-  "phoneE164": "[למלא: טלפון בפורמט בינלאומי, למשל +972500000000]",
-  "whatsappE164": "[למלא: מספר וואטסאפ בפורמט בינלאומי, בלי +]",
+  "phoneDisplay": "050-361-6262",
+  "phoneE164": "+972503616262",
+  "whatsappE164": "972503616262",
   "email": "[למלא: מייל]",
   "serviceArea": "[למלא: אזור שירות]",
   "serviceAreaList": [],
@@ -15,16 +15,31 @@
   "social": {
     "googleBusiness": "",
     "googleReviewLink": "",
-    "instagram": "",
-    "facebook": "",
+    "instagram": "https://www.instagram.com/magen_motors",
+    "facebook": "https://www.facebook.com/share/1V4e4D2rGX/",
     "tiktok": ""
   },
   "whatsappSuffix": "אשלח מיקום בהודעה הבאה.",
   "nav": [
-    { "label": "שירותים", "href": "/services" },
-    { "label": "הסיפור", "href": "/about" },
-    { "label": "גלריה", "href": "/gallery" },
-    { "label": "ביקורות", "href": "/#reviews" },
-    { "label": "קשר", "href": "/contact" }
+    {
+      "label": "שירותים",
+      "href": "/services"
+    },
+    {
+      "label": "הסיפור",
+      "href": "/about"
+    },
+    {
+      "label": "גלריה",
+      "href": "/gallery"
+    },
+    {
+      "label": "ביקורות",
+      "href": "/#reviews"
+    },
+    {
+      "label": "קשר",
+      "href": "/contact"
+    }
   ]
 }
