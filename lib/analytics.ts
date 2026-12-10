@@ -1,10 +1,12 @@
 /*
- * Analytics events (stub). Vercel Analytics is wired in phase 6 (task 6.4);
- * until then track() is a safe no-op, so components can call it already.
+ * Analytics events, sent to Vercel Analytics (cookieless, aggregate).
+ * <Analytics /> is mounted in app/layout.tsx.
  *
  *   track("call_click", { source: "hero" });
  *   track("whatsapp_click", { source: "picker", service: "battery" });
  */
+
+import { track as vercelTrack } from "@vercel/analytics";
 
 export type AnalyticsEvent = "call_click" | "whatsapp_click" | "form_submit";
 
@@ -19,7 +21,9 @@ export function track(event: AnalyticsEvent, props: AnalyticsProps): void {
     if (process.env.NODE_ENV === "development") {
       console.debug("[analytics]", event, props);
     }
-    // Phase 6: forward to @vercel/analytics `track(event, props)` here.
+    const clean: Record<string, string | number | boolean | null> = {};
+    for (const [k, v] of Object.entries(props)) if (v !== undefined) clean[k] = v;
+    vercelTrack(event, clean);
   } catch {
     // Analytics must never break a call or WhatsApp click.
   }

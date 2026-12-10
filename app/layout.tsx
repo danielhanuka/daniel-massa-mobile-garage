@@ -4,6 +4,7 @@ import { present, site } from "@/lib/content";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { EmergencyBar } from "@/components/layout/EmergencyBar";
+import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 
 /* ---- Metadata: built from site.json; placeholders ("[למלא…") are skipped ---- */
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         {/* Mobile only, fixed to the bottom. */}
         <EmergencyBar />
+        <Analytics />
       </body>
     </html>
   );
