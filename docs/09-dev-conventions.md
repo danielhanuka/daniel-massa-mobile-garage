@@ -95,3 +95,20 @@ Each returns `null` when the number is missing → hide the element. Pass a serv
 `npm run dev` · `npm run build` · `npm run start` · `npm run lint` (ESLint + token sync) · `npm run format` · `npm test` / `npx playwright test` (builds and serves on :3100; `--project=mobile-375|desktop|unit`). Chromium is pre-installed: do not run `playwright install`, and keep `@playwright/test` pinned to the installed version.
 
 New pages: add a smoke test in `tests/` with axe (`@axe-core/playwright`, tags wcag2a/aa + wcag21a/aa).
+
+## Media (added after Daniel supplied artwork)
+
+Real artwork now exists under `public/media/{illustrations,decor,photos-bw,textures}`. Import it only through `lib/media.ts`:
+
+```ts
+import { illustrations, decor, photos, textures, textureUrl } from "@/lib/media";
+<Image src={illustrations["service-battery"].src} width={…} height={…} alt="" />
+<div style={{ backgroundImage: textureUrl("paper-graph") }} />   // inline style is allowed for texture URLs
+```
+
+- `illustrations`: 9 `service-<slug>` icons, `picker-other`, `step-1-call` / `step-2-location` / `step-3-fix`, `story-garage`, `area-map` (opaque, 1600×1200), `404-fuel-gauge`, `about-certificates`, `placeholder-car`, `placeholder-motorcycle`, `og-background` (JPG).
+- `decor`: `tape-01..03`, `photo-corner`, `pushpin-red`, `map-pin`, `paperclip`, `stamp-ring`, `stamp-rect`, `hand-line`, `sticker-third-generation`, `sticker-certified`, `sticker-service` (blank areas: Hebrew lettering is added in HTML on top, never baked in).
+- `photos`: `hero-work` (1600×2000 portrait) and `service-<slug>` (1600×1200) for all nine services, `tools-flatlay`. These are generic mood photos without faces, temporary until real photos arrive: always show them through `PhotoFrame` (B&W + halftone, colour reveal allowed). Never caption them as Daniel, as a specific customer job, or with a car model/year.
+- `textures`: `paper-cream`, `paper-kraft`, `paper-graph`, `paper-lined`, `paper-receipt`, `paper-album`, `cork`, `halftone-dots`.
+- Decorative images get `alt=""`; meaningful ones get a Hebrew alt describing what is seen.
+- Still missing (keep labelled placeholders / hide): real photos of Daniel, family photos, gallery cars, video loops, reviews.
