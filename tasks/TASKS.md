@@ -35,9 +35,9 @@
 - [ ] 2.5 `PhotoFrame`: תצלום גזור, טיפול שחור-לבן עם רשת הדפסה, חשיפת צבע ב-hover/tap
 - [ ] 2.6 `LoopWindow`: וידאו בלופ עם טעינה עצלנית, פוסטר ומצב תנועה מופחתת
 - [ ] 2.7 `ReviewNote`: פתק או קבלה
-- [ ] 2.8 `IndexTab` ו-`Tabs` נגישים (מקלדת, ARIA)
-- [ ] 2.9 `Drawer`: אקורדיון נגיש
-- [ ] 2.10 `FormField`: שדה, תווית, שגיאה
+- [x] 2.8 `IndexTab` ו-`Tabs` נגישים (מקלדת, ARIA)
+- [x] 2.9 `Drawer`: אקורדיון נגיש
+- [x] 2.10 `FormField`: שדה, תווית, שגיאה
 - [x] 2.11 `Header`, `NavDrawer`, `Footer`
 - [x] 2.12 `EmergencyBar`: פס חירום קבוע בנייד, עם safe-area
 - [ ] 2.13 רכיבי תנועה: `Unfold`, `PopUp`, `Parallax`, עם גרסת reduced-motion לכל אחד
