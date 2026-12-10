@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- DEMO ONLY: abstract paper-cut car for the styleguide. Not a real photo. -->
+  <rect width="800" height="600" fill="#9CC9B0"/>
+  <path d="M0 430 L800 410 L800 600 L0 600 Z" fill="#C8A67A"/>
+  <path d="M0 452 L800 436 L800 446 L0 462 Z" fill="#EADFC8"/>
+  <circle cx="640" cy="130" r="58" fill="#F6EFE0"/>
+  <path d="M118 392 C120 340 160 318 230 312 L300 246 C320 226 350 216 390 216 L520 216 C556 216 580 228 602 252 L660 316 C712 322 742 344 748 392 L748 420 L118 420 Z" fill="#C9371F"/>
+  <path d="M318 304 L366 252 C376 242 388 238 404 238 L452 238 L452 304 Z" fill="#F6EFE0"/>
+  <path d="M474 238 L516 238 C536 238 552 246 566 262 L600 304 L474 304 Z" fill="#F6EFE0"/>
+  <path d="M120 372 L748 372 L748 382 L120 382 Z" fill="#1B1A18" opacity="0.25"/>
+  <circle cx="250" cy="420" r="62" fill="#1B1A18"/>
+  <circle cx="250" cy="420" r="28" fill="#EADFC8"/>
+  <circle cx="620" cy="420" r="62" fill="#1B1A18"/>
+  <circle cx="620" cy="420" r="28" fill="#EADFC8"/>
+  <path d="M700 330 L744 336 L744 356 L704 352 Z" fill="#F2B91E"/>
+</svg>

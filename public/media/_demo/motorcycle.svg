@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <!-- DEMO ONLY: abstract paper-cut motorcycle for the styleguide. Not a real photo. -->
+  <rect width="600" height="750" fill="#C8A67A"/>
+  <path d="M0 0 L600 0 L600 300 L0 340 Z" fill="#F6EFE0"/>
+  <circle cx="420" cy="170" r="70" fill="#C9371F"/>
+  <path d="M0 560 L600 540 L600 750 L0 750 Z" fill="#1B1A18" opacity="0.85"/>
+  <circle cx="150" cy="520" r="92" fill="#1B1A18"/>
+  <circle cx="150" cy="520" r="54" fill="#C8A67A"/>
+  <circle cx="460" cy="520" r="92" fill="#1B1A18"/>
+  <circle cx="460" cy="520" r="54" fill="#C8A67A"/>
+  <path d="M150 520 L260 400 L400 400 L460 520 L420 520 L380 440 L280 440 L190 530 Z" fill="#4A453E"/>
+  <path d="M230 360 C260 330 330 326 370 352 L392 404 L246 404 Z" fill="#1F4E79"/>
+  <path d="M170 380 L270 372 L276 394 L176 402 Z" fill="#1B1A18"/>
+  <path d="M396 330 L430 300 L470 304 L452 324 L420 336 Z" fill="#1B1A18"/>
+  <path d="M410 340 L470 520" stroke="#1B1A18" stroke-width="16"/>
+  <circle cx="438" cy="350" r="16" fill="#F2B91E"/>
+</svg>

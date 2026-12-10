@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/lib/fonts";
 import { present, site } from "@/lib/content";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { EmergencyBar } from "@/components/layout/EmergencyBar";
 import "@/styles/globals.css";
 
 /* ---- Metadata: built from site.json; placeholders ("[למלא…") are skipped ---- */
@@ -60,16 +63,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           דלג לתוכן
         </a>
 
-        {/* <Header /> — components/layout/Header.tsx (task 2.11) */}
+        <Header />
 
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
 
-        {/* <Footer /> — components/layout/Footer.tsx (task 2.11) */}
-        {/* <EmergencyBar /> — components/layout/EmergencyBar.tsx (task 2.12), mobile only,
-            fixed to the bottom; main/footer then need block-end padding of
-            --emergency-bar-h + env(safe-area-inset-bottom). */}
+        {/* Footer pads its block end below `md` by --emergency-bar-h +
+            env(safe-area-inset-bottom), so the fixed bar never covers it. */}
+        <Footer />
+        {/* Mobile only, fixed to the bottom. */}
+        <EmergencyBar />
       </body>
     </html>
   );

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- DEMO ONLY: abstract paper-cut service van for the styleguide. Not a real photo. -->
+  <rect width="800" height="600" fill="#EADFC8"/>
+  <path d="M0 0 L800 0 L800 170 L0 210 Z" fill="#9CC9B0"/>
+  <path d="M0 440 L800 428 L800 600 L0 600 Z" fill="#4A453E"/>
+  <path d="M60 508 L200 506 L200 516 L60 518 Z M330 504 L470 502 L470 512 L330 514 Z M600 500 L740 498 L740 508 L600 510 Z" fill="#F6EFE0"/>
+  <path d="M96 410 L96 196 C96 180 108 170 124 170 L520 170 C540 170 552 178 562 194 L640 300 C690 306 716 330 716 372 L716 430 L96 430 Z" fill="#1F4E79"/>
+  <path d="M540 196 L612 296 L540 296 Z" fill="#F6EFE0"/>
+  <path d="M96 330 L716 330 L716 352 L96 352 Z" fill="#F6EFE0"/>
+  <path d="M150 210 L470 210 L470 300 L150 300 Z" fill="#F6EFE0"/>
+  <path d="M170 232 L250 232 L250 278 L170 278 Z" fill="#C9371F"/>
+  <circle cx="230" cy="432" r="58" fill="#1B1A18"/>
+  <circle cx="230" cy="432" r="24" fill="#C8A67A"/>
+  <circle cx="590" cy="432" r="58" fill="#1B1A18"/>
+  <circle cx="590" cy="432" r="24" fill="#C8A67A"/>
+  <path d="M676 316 L712 322 L712 340 L680 338 Z" fill="#F2B91E"/>
+</svg>
