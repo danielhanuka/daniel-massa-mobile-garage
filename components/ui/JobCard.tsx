@@ -35,9 +35,16 @@ function PunchHole() {
       viewBox="0 0 32 32"
       aria-hidden="true"
       focusable="false"
-      className="pointer-events-none absolute top-3 start-3 size-6"
+      className="pointer-events-none absolute start-3 top-3 size-6"
     >
-      <circle cx="16" cy="16" r="13" className="fill-paper stroke-ink-soft" strokeWidth={1} opacity={0.9} />
+      <circle
+        cx="16"
+        cy="16"
+        r="13"
+        className="fill-paper stroke-ink-soft"
+        strokeWidth={1}
+        opacity={0.9}
+      />
       <circle cx="16" cy="16" r="6.5" className="fill-bg stroke-ink" strokeWidth={1} />
       <path
         d="M10.2 14.2 A 6.5 6.5 0 0 1 21.8 14.2"
@@ -58,7 +65,15 @@ function CheckRow({ featured }: { featured: boolean }) {
       {[0, 1, 2].map((i) => (
         <span key={i} className="flex flex-1 items-end gap-2">
           <svg viewBox="0 0 20 20" focusable="false" className="size-4 shrink-0 overflow-visible">
-            <rect x="2" y="2" width="16" height="16" fill="none" className="stroke-ink" strokeWidth={1.6} />
+            <rect
+              x="2"
+              y="2"
+              width="16"
+              height="16"
+              fill="none"
+              className="stroke-ink"
+              strokeWidth={1.6}
+            />
             {i === (featured ? 0 : 2) && (
               <path
                 d="M4.5 10.5 L8.5 15 L19 1.5"
@@ -70,7 +85,7 @@ function CheckRow({ featured }: { featured: boolean }) {
               />
             )}
           </svg>
-          <span className="mb-1 block flex-1 rule-dashed-b opacity-40" />
+          <span className="mb-1 block flex-1 opacity-40 rule-dashed-b" />
         </span>
       ))}
     </div>
@@ -115,8 +130,8 @@ export function JobCard({
         className={cx(
           "group relative flex h-full flex-col rounded-paper text-ink",
           "transition-transform duration-hover ease-paper motion-reduce:transition-none",
-          "hover:-translate-y-1 hover:rotate-tilt-1 focus-within:-translate-y-1 focus-within:rotate-tilt-1",
-          "motion-reduce:hover:translate-y-0 motion-reduce:hover:rotate-0 motion-reduce:focus-within:translate-y-0 motion-reduce:focus-within:rotate-0",
+          "focus-within:-translate-y-1 focus-within:rotate-tilt-1 hover:-translate-y-1 hover:rotate-tilt-1",
+          "motion-reduce:focus-within:translate-y-0 motion-reduce:focus-within:rotate-0 motion-reduce:hover:translate-y-0 motion-reduce:hover:rotate-0",
           featured ? "gap-5 bg-paper p-6 rule-thick" : "gap-4 bg-paper-2 p-5 rule",
         )}
       >
@@ -124,23 +139,21 @@ export function JobCard({
         <span
           aria-hidden="true"
           className={cx(
-            "pointer-events-none absolute inset-0 -z-1 rounded-paper transition-opacity duration-hover group-hover:opacity-0 group-focus-within:opacity-0",
+            "pointer-events-none absolute inset-0 -z-1 rounded-paper transition-opacity duration-hover group-focus-within:opacity-0 group-hover:opacity-0",
             featured ? "shadow-lift-3" : "shadow-lift-2",
           )}
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-1 rounded-paper shadow-lift-4 opacity-0 transition-opacity duration-hover group-hover:opacity-100 group-focus-within:opacity-100"
+          className="pointer-events-none absolute inset-0 -z-1 rounded-paper opacity-0 shadow-lift-4 transition-opacity duration-hover group-focus-within:opacity-100 group-hover:opacity-100"
         />
 
         {featured && <Tape position="top" size="md" tilt={2} />}
         <PunchHole />
 
         {/* form header: "work order no." + the number */}
-        <div className="flex items-start justify-between gap-3 ps-7 rule-dashed-b pb-3">
-          <p className="pt-1 font-label text-xs tracking-label text-ink-soft">
-            כרטיס עבודה
-          </p>
+        <div className="flex items-start justify-between gap-3 ps-7 pb-3 rule-dashed-b">
+          <p className="pt-1 font-label text-xs tracking-label text-ink-soft">כרטיס עבודה</p>
           <p
             className={cx(
               "font-display leading-display font-bold",

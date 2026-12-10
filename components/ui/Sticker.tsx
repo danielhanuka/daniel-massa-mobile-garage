@@ -48,9 +48,9 @@ const colors: Record<StickerColor, string> = {
 };
 
 const sizes: Record<StickerSize, { box: string; text: string }> = {
-  sm: { box: "size-8 p-2", text: "text-lg" },
-  md: { box: "size-9 p-3", text: "text-xl" },
-  lg: { box: "size-10 p-4", text: "text-2xl" },
+  sm: { box: "size-8 p-2", text: "text-base" },
+  md: { box: "size-9 p-3", text: "text-lg" },
+  lg: { box: "size-10 p-4", text: "text-xl" },
 };
 
 type StickerProps = {
@@ -87,25 +87,22 @@ export function Sticker({
     >
       {/* printed ring, a little off-register like cheap sticker printing */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-1 opacity-70">
-      <svg viewBox="0 0 100 100" focusable="false" className="size-full overflow-visible">
-        <circle
-          cx="50.6"
-          cy="49.4"
-          r="46"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.6}
-          strokeDasharray="5 3.2"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
+        <svg viewBox="0 0 100 100" focusable="false" className="size-full overflow-visible">
+          <circle
+            cx="50.6"
+            cy="49.4"
+            r="46"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.6}
+            strokeDasharray="5 3.2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
       </span>
       {children != null && (
         <span
-          className={cx(
-            "relative font-display leading-display font-bold text-balance",
-            s.text,
-          )}
+          className={cx("relative font-display leading-display font-bold text-balance", s.text)}
         >
           {children}
         </span>

@@ -15,7 +15,7 @@ type SectionHeaderProps = {
   label?: string;
   title: ReactNode;
   /** Heading level; default h2. */
-  as?: "h1" | "h2" | "h3";
+  as?: "h1" | "h2" | "h3" | "h4";
   /** Page number shown at the end of the label row, e.g. "02". */
   page?: string | number;
   lead?: ReactNode;
@@ -48,7 +48,7 @@ export function SectionHeader({
       {hasRow && (
         <div className="flex items-end gap-3 rule-b">
           {label && (
-            <p className="relative -mb-px rounded-t-paper bg-kraft px-3 pt-2 pb-1 font-label text-xs font-bold tracking-label text-ink rule border-b-0">
+            <p className="relative -mb-px rounded-t-paper border-b-0 bg-kraft px-3 pt-2 pb-1 font-label text-xs font-bold tracking-label text-ink rule">
               {label}
             </p>
           )}

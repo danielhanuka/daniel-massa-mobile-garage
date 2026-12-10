@@ -38,8 +38,8 @@
 - [ ] 2.8 `IndexTab` ו-`Tabs` נגישים (מקלדת, ARIA)
 - [ ] 2.9 `Drawer`: אקורדיון נגיש
 - [ ] 2.10 `FormField`: שדה, תווית, שגיאה
-- [ ] 2.11 `Header`, `NavDrawer`, `Footer`
-- [ ] 2.12 `EmergencyBar`: פס חירום קבוע בנייד, עם safe-area
+- [x] 2.11 `Header`, `NavDrawer`, `Footer`
+- [x] 2.12 `EmergencyBar`: פס חירום קבוע בנייד, עם safe-area
 - [ ] 2.13 רכיבי תנועה: `Unfold`, `PopUp`, `Parallax`, עם גרסת reduced-motion לכל אחד
 
 **תנאי סיום:** `/styleguide` עובר axe בלי שגיאות, נראה טוב ב-375px, וכל הצבעים והמרווחים באים מהטוקנים (אין ערכים קשיחים).

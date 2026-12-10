@@ -19,7 +19,7 @@ export function HandUnderline({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={cx("pointer-events-none absolute inset-x-0 top-full h-2", className)}
+      className={cx("pointer-events-none absolute inset-x-0 top-full -mt-1 h-2", className)}
     >
       {/* resting stroke */}
       <svg

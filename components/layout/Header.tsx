@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useId } from "react";
-import { present, reviews, site, type NavItem } from "@/lib/content";
+import { present, site, type NavItem } from "@/lib/content";
 import { phoneDisplay } from "@/lib/contact";
 import { ContactLink } from "@/components/layout/EmergencyBar";
 import { PhoneGlyph } from "@/components/ui/ContactButtons";
-import { NavDrawer, isActiveHref } from "@/components/layout/NavDrawer";
+import { NavDrawer, isActiveHref, visibleNav } from "@/components/layout/NavDrawer";
 
 /*
  * Site header (task 2.11): the top edge of a ring binder.
@@ -18,14 +18,6 @@ import { NavDrawer, isActiveHref } from "@/components/layout/NavDrawer";
  * "ביקורות" is dropped from the nav while reviews.json is empty (the
  * section is hidden then).
  */
-
-/** site.nav without items whose target is hidden or whose data is missing. */
-export const headerNav: NavItem[] = site.nav.filter(
-  (item) =>
-    present(item.label) &&
-    present(item.href) &&
-    !(item.href.includes("#reviews") && reviews.length === 0),
-);
 
 const stampName = present(site.businessName);
 const stampTitle = stampName ?? present(site.tagline);
@@ -57,9 +49,9 @@ function Stamp() {
   return (
     <Link
       href="/"
-      className="relative inline-flex shrink-0 -rotate-tilt-1 flex-col items-start rule-thick border-signal bg-paper-2 px-3 py-1 text-signal no-underline transition-transform duration-hover ease-paper hover:rotate-0"
+      className="relative inline-flex shrink-0 -rotate-tilt-1 flex-col items-start border-signal bg-paper-2 px-3 py-1 text-signal no-underline transition-transform duration-hover ease-paper rule-thick hover:rotate-0"
     >
-      <span className="font-display text-xl leading-display font-bold md:text-2xl">
+      <span className="font-display text-xl leading-display font-bold whitespace-nowrap md:text-2xl">
         {stampTitle}
       </span>
       {stampName && present(site.tagline) && (
@@ -84,10 +76,10 @@ function Stamp() {
   );
 }
 
-type NavTabsProps = { items: NavItem[]; pathname: string | null };
+type NavTabsProps = { items?: NavItem[]; pathname: string | null };
 
 /** Desktop index tabs. Also rendered statically in /styleguide. */
-export function NavTabs({ items, pathname }: NavTabsProps) {
+export function NavTabs({ items = visibleNav, pathname }: NavTabsProps) {
   return (
     <ul className="flex items-end gap-1 lg:gap-2">
       {items.map((item, i) => {
@@ -97,7 +89,7 @@ export function NavTabs({ items, pathname }: NavTabsProps) {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-touch flex-col items-start rounded-t-paper rule-t rule-s rule-e px-3 pb-2 no-underline transition-transform duration-hover ease-paper lg:px-4 ${
+              className={`flex min-h-touch flex-col items-start rounded-t-paper px-3 pb-2 no-underline transition-transform duration-hover ease-paper rule-e rule-s rule-t lg:px-4 ${
                 active
                   ? "bg-petrol pt-4 text-white shadow-lift-2"
                   : "bg-paper pt-2 text-ink shadow-lift-1 hover:-translate-y-1"
@@ -119,9 +111,9 @@ function HeaderNav({ pathname }: { pathname: string | null }) {
   return (
     <>
       <nav aria-label="ראשי" className="hidden self-end md:block">
-        <NavTabs items={headerNav} pathname={pathname} />
+        <NavTabs items={visibleNav} pathname={pathname} />
       </nav>
-      <NavDrawer items={headerNav} pathname={pathname} title={stampTitle} />
+      <NavDrawer items={visibleNav} pathname={pathname} title={stampTitle} />
     </>
   );
 }
@@ -133,7 +125,7 @@ function HeaderNavWithPath() {
 export function Header() {
   const phone = phoneDisplay();
   return (
-    <header className="relative z-header rule-b bg-paper-2">
+    <header className="relative z-header bg-paper-2 rule-b">
       <BinderRings />
       <div className="mx-auto flex min-h-header max-w-content items-center justify-between gap-4 px-gutter pt-4 pb-2 md:items-end md:gap-5 md:pt-5 md:pb-0">
         <div className="md:pb-3">

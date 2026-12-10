@@ -10,13 +10,7 @@ import { cx, tiltClass, type Tilt } from "@/components/ui/Sticker";
  *   <Tape position="none" className="…" />  position it yourself
  */
 
-export type TapePosition =
-  | "none"
-  | "top"
-  | "top-start"
-  | "top-end"
-  | "bottom-start"
-  | "bottom-end";
+export type TapePosition = "none" | "top" | "top-start" | "top-end" | "bottom-start" | "bottom-end";
 export type TapeSize = "sm" | "md" | "lg";
 
 const sizes: Record<TapeSize, string> = {
@@ -58,7 +52,7 @@ export function Tape({ position = "top", size = "md", tilt = -1, className }: Ta
     >
       <span
         className={cx(
-          "block size-full bg-paper-2 opacity-90 mix-blend-multiply",
+          "block size-full bg-kraft opacity-60 mix-blend-multiply",
           // torn, fibrous ends
           "[clip-path:polygon(2%_0,98%_0,100%_14%,97%_27%,99.5%_41%,96.5%_55%,100%_69%,97.5%_84%,99%_100%,1%_100%,3%_87%,0_73%,2.5%_59%,0.5%_45%,3.5%_31%,0_17%)]",
         )}
@@ -68,7 +62,7 @@ export function Tape({ position = "top", size = "md", tilt = -1, className }: Ta
           viewBox="0 0 100 20"
           preserveAspectRatio="none"
           focusable="false"
-          className="block size-full text-kraft"
+          className="block size-full text-paper"
         >
           <path
             d="M4 5 H 60 M 30 9.5 H 96 M 6 14 H 48 M 58 16.5 H 94"

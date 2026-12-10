@@ -68,10 +68,12 @@ export function EmergencyBar({ specimen = false }: EmergencyBarProps) {
       data-emergency-bar=""
       className={
         specimen
-          ? "rule-t bg-paper-2 px-2"
-          : "fixed inset-x-0 bottom-0 z-emergency rule-t bg-paper-2 px-2 pb-[env(safe-area-inset-bottom)] md:hidden"
+          ? "relative bg-paper-2 px-2"
+          : "fixed inset-x-0 bottom-0 z-emergency bg-paper-2 px-2 pb-[env(safe-area-inset-bottom)] md:hidden"
       }
     >
+      {/* top edge drawn inside the 64px, so the bar is exactly --emergency-bar-h */}
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 rule-t" />
       <div className="flex h-emergency items-center gap-2">
         {tel && (
           <a

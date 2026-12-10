@@ -183,7 +183,12 @@ export function IndexTab(props: IndexTabProps) {
   if (rest.href !== undefined) {
     const { href, ...linkRest } = rest as Omit<AsLink, keyof OwnProps>;
     return (
-      <Link href={href} aria-current={active ? "page" : undefined} {...linkRest} className={classes}>
+      <Link
+        href={href}
+        aria-current={active ? "page" : undefined}
+        {...linkRest}
+        className={classes}
+      >
         {layers}
       </Link>
     );

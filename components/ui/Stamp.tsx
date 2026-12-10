@@ -46,7 +46,13 @@ function InkFilter({ id }: { id: string }) {
     <svg aria-hidden="true" focusable="false" className="absolute size-0 overflow-hidden">
       <filter id={id} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
         {/* speckled ink: holes where the rubber missed the paper */}
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={7} result="grain" />
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.85"
+          numOctaves={2}
+          seed={7}
+          result="grain"
+        />
         <feColorMatrix
           in="grain"
           type="matrix"
@@ -55,7 +61,13 @@ function InkFilter({ id }: { id: string }) {
         />
         <feComposite in="SourceGraphic" in2="speckle" operator="in" result="inked" />
         {/* a little wobble on the edges */}
-        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={2} seed={3} result="warp" />
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.05"
+          numOctaves={2}
+          seed={3}
+          result="warp"
+        />
         <feDisplacementMap
           in="inked"
           in2="warp"
@@ -104,7 +116,11 @@ export function Stamp({
             <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth={1.5} />
             {ring ? (
               <>
-                <path id={ringId} d="M50 50 m-33 0 a33 33 0 1 1 66 0 a33 33 0 1 1 -66 0" fill="none" />
+                <path
+                  id={ringId}
+                  d="M50 50 m-33 0 a33 33 0 1 1 66 0 a33 33 0 1 1 -66 0"
+                  fill="none"
+                />
                 <text
                   fill="currentColor"
                   fontSize={9.5}
@@ -118,7 +134,15 @@ export function Stamp({
                 </text>
               </>
             ) : (
-              <circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" strokeWidth={1.5} strokeDasharray="2 3" />
+              <circle
+                cx="50"
+                cy="50"
+                r="33"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeDasharray="2 3"
+              />
             )}
           </svg>
           <span
@@ -145,12 +169,12 @@ export function Stamp({
         className={cx(
           "relative inline-flex items-center rounded-paper font-label font-bold tracking-label text-signal mix-blend-multiply",
           // double frame: thick outer + thin inner
-          "border-signal border-(length:--space-1) border-solid p-px",
+          "border-(length:--space-1) border-solid border-signal p-px",
         )}
       >
         <span
           className={cx(
-            "inline-flex items-center rounded-paper border-signal border-(length:--radius-paper) border-solid leading-tight",
+            "inline-flex items-center rounded-paper border-(length:--radius-paper) border-solid border-signal leading-tight",
             rectSizes[size],
           )}
         >

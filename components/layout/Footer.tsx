@@ -79,7 +79,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-content items-center gap-4 px-gutter">
           <Rivet />
           {name && (
-            <p className="rule bg-paper px-4 py-2 shadow-lift-1">
+            <p className="bg-paper px-4 py-2 shadow-lift-1 rule">
               <span className="block font-display text-2xl leading-display font-bold">{name}</span>
               {businessName && tagline && (
                 <span className="block font-label text-xs tracking-label">{tagline}</span>
@@ -104,7 +104,10 @@ export function Footer() {
               className="inline-flex min-h-touch items-center gap-2 self-start font-bold text-ink no-underline"
             >
               <PhoneGlyph />
-              <span dir="ltr" className="text-xl leading-tight underline decoration-ink-soft underline-offset-4">
+              <span
+                dir="ltr"
+                className="text-xl leading-tight underline decoration-ink-soft underline-offset-4"
+              >
                 {phone}
               </span>
             </ContactLink>
@@ -142,12 +145,7 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-5">
               {social.map((s) => (
                 <li key={s.href}>
-                  <a
-                    href={s.href!}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkClass}
-                  >
+                  <a href={s.href!} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     {s.label}
                     {s.extra && <span className="sr-only"> ({s.extra})</span>}
                     <span className="sr-only"> (נפתח בלשונית חדשה)</span>
@@ -161,7 +159,7 @@ export function Footer() {
 
       {/* Cut line + copyright */}
       <div className="mx-auto max-w-content px-gutter">
-        <p className="rule-dashed-t pt-4 font-label text-xs">
+        <p className="pt-4 font-label text-xs rule-dashed-t">
           © <CopyrightYear /> {name}
         </p>
       </div>
