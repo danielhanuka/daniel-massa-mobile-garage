@@ -154,7 +154,8 @@ export function ReviewNote({ review, variant, tilt = 0, className }: ReviewNoteP
         <PhotoFrame
           src={image}
           alt={`צילום מסך של ${SOURCE_LABEL[review.source] ?? "ביקורת"}`}
-          placeholderLabel="צילום מסך של הביקורת"
+          placeholderKind="צילום מסך"
+          placeholderLabel="הביקורת כפי שנשלחה"
           width={600}
           height={800}
           sizes="(min-width: 48rem) 22rem, 85vw"
@@ -163,8 +164,9 @@ export function ReviewNote({ review, variant, tilt = 0, className }: ReviewNoteP
           holder="none"
           lift={2}
           cut={2}
+          className="w-4/5"
         />
-        <FrameTape className="inset-x-0 -top-3 mx-auto rotate-tilt-2" />
+        <FrameTape className="start-1/4 -top-3 rotate-tilt-2" />
         <div className="relative ms-5 -mt-5 bg-paper px-4 py-3 shadow-lift-2 rule">
           <blockquote className="font-serif text-base leading-body">
             <p>{`"${text}"`}</p>

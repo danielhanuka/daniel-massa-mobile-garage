@@ -34,7 +34,7 @@ function specimen(style: Review["style"]): Review {
 
 function Specimen({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-3 inline-block -rotate-tilt-1 bg-signal px-2 py-1 font-label text-xs font-bold tracking-label text-white">
+    <p className="mb-3 w-fit -rotate-tilt-1 bg-signal px-2 py-1 font-label text-xs font-bold tracking-label text-white">
       {children}
     </p>
   );

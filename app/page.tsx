@@ -1,43 +1,28 @@
-import { phoneDisplay, telHref, whatsappHref } from "@/lib/contact";
-import { site } from "@/lib/content";
+import { Cover } from "@/components/sections/Cover";
+import { WhatHappened } from "@/components/sections/WhatHappened";
+import { Services } from "@/components/sections/Services";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Story } from "@/components/sections/Story";
+import { GalleryWall } from "@/components/sections/GalleryWall";
+import { Reviews } from "@/components/sections/Reviews";
+import { AreaHours } from "@/components/sections/AreaHours";
+import { Faq } from "@/components/sections/Faq";
+import { BackCover } from "@/components/sections/BackCover";
 
-/*
- * Phase-1 placeholder home page: proves fonts, paper background and RTL.
- * Replaced by the real sections in phase 3. Texts from docs/04-copy-he.md §1.
- */
-export default function Home() {
-  const tel = telHref();
-  const phone = phoneDisplay();
-  const whatsapp = whatsappHref();
-
+// Home page: ten "spreads" of the garage binder (docs/03-site-structure.md).
+export default function HomePage() {
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-5 px-gutter py-8">
-      <p className="font-label text-xs tracking-label text-ink-soft">
-        חילוץ דרכים · מוסך נייד · מצברים
-      </p>
-
-      <h1 className="font-display text-hero font-bold">נתקעת? אני בדרך.</h1>
-
-      <p className="max-w-measure text-lg">
-        מצבר, פנצ&apos;ר, תקלת חשמל או תדלוק שגוי. מגיע אליך עם כל הציוד ומטפל במקום.
-      </p>
-
-      {tel && phone && (
-        <a
-          href={tel}
-          className="inline-flex min-h-touch items-center gap-3 self-start rounded-paper bg-volt px-5 py-3 font-bold text-ink no-underline shadow-sticker rule-thick"
-        >
-          חייג עכשיו · <span dir="ltr">{phone}</span>
-        </a>
-      )}
-
-      {whatsapp && (
-        <a href={whatsapp} className="self-start underline">
-          או שלח וואטסאפ עם מיקום
-        </a>
-      )}
-
-      <p className="max-w-measure font-serif text-xl">{site.ownerTitle}</p>
-    </div>
+    <>
+      <Cover />
+      <WhatHappened />
+      <Services />
+      <HowItWorks />
+      <Story />
+      <GalleryWall />
+      <Reviews />
+      <AreaHours />
+      <Faq />
+      <BackCover />
+    </>
   );
 }

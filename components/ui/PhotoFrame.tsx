@@ -38,6 +38,8 @@ export type PhotoFrameProps = {
   caption?: PhotoCaption | string;
   /** Placeholder label, "תצלום: …". Defaults to alt. */
   placeholderLabel?: string;
+  /** Placeholder kind word before the label. Default "תצלום". */
+  placeholderKind?: string;
   /** How the photo is held to the page. Default "tape". */
   holder?: "tape" | "corners" | "none";
   /** Collage tilt in token steps. ±3 is desktop only (2 below lg). */
@@ -223,6 +225,7 @@ export function PhotoFrame({
   sizes = "(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 90vw",
   caption,
   placeholderLabel,
+  placeholderKind = "תצלום",
   holder = "tape",
   tilt = 0,
   lift = 2,
@@ -255,7 +258,14 @@ export function PhotoFrame({
 
   let photo: ReactNode;
   if (!base) {
-    photo = <PaperPlaceholder width={width} height={height} label={placeholderLabel ?? alt} />;
+    photo = (
+      <PaperPlaceholder
+        width={width}
+        height={height}
+        label={placeholderLabel ?? alt}
+        kind={placeholderKind}
+      />
+    );
   } else if (showColourOnly) {
     photo = (
       <Image

@@ -39,7 +39,8 @@ test.describe("emergency bar (mobile)", () => {
   });
 
   test("menu opens the drawer; Esc closes it and focus returns", async ({ page }) => {
-    await page.goto("/");
+    // Wait for hydration: the menu button only works once its handler is attached.
+    await page.goto("/", { waitUntil: "networkidle" });
     const menu = page.getByRole("button", { name: "תפריט" });
     await expect(menu).toBeVisible();
     await expect(menu).toHaveAttribute("aria-expanded", "false");
@@ -90,7 +91,7 @@ test.describe("header (desktop)", () => {
   });
 
   test("marks the active tab with aria-current", async ({ page }) => {
-    await page.goto("/contact");
+    await page.goto("/contact", { waitUntil: "networkidle" });
     const nav = page.getByRole("navigation", { name: "ראשי" });
     await expect(nav.getByRole("link", { name: /קשר/ })).toHaveAttribute("aria-current", "page");
     await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
