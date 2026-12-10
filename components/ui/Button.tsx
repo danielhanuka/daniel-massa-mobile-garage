@@ -53,11 +53,13 @@ function isInternal(href: string) {
 /* ---------------------------------------------------------------- */
 
 const root =
-  "group relative isolate inline-flex shrink-0 select-none items-stretch align-middle no-underline rounded-paper";
+  "group relative isolate inline-flex max-w-full shrink-0 select-none items-stretch align-middle no-underline rounded-paper";
 
 const sizeFace: Record<ButtonSize, string> = {
   md: "min-h-touch px-5 py-2 text-base",
-  lg: "min-h-(--emergency-btn-h) px-6 py-3 text-lg",
+  // Narrower side padding below `sm` so a large button (e.g. CallButton with
+  // the number) fits a 375px screen inside a padded sheet.
+  lg: "min-h-(--emergency-btn-h) px-4 py-3 text-lg sm:px-6",
 };
 
 /** The face that moves. Shared transform transition, press timing. */
@@ -142,7 +144,7 @@ export function ButtonBase(props: BaseProps) {
           <span
             className={cx(
               "relative inline-flex items-center justify-center text-center",
-              size === "lg" ? "gap-3" : "gap-2",
+              size === "lg" ? "gap-2 sm:gap-3" : "gap-2",
             )}
           >
             {children}

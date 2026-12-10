@@ -109,8 +109,10 @@ export function CallButton({
           <span
             dir="ltr"
             className={cx(
-              "font-body leading-display font-bold",
-              size === "lg" ? "text-phone" : "text-xl",
+              "font-body leading-display font-bold whitespace-nowrap",
+              // lg: --text-phone from `sm` up; one step smaller on phones so the
+              // button fits 375px inside padded containers without wrapping.
+              size === "lg" ? "text-xl sm:text-phone" : "text-xl",
             )}
           >
             {number}
