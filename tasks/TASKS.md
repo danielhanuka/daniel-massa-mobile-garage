@@ -8,20 +8,20 @@
 ## שלב 0 · הכנות
 - [ ] 0.1 **(ד)** למלא את `docs/08-open-questions.md`
 - [ ] 0.2 **(ד)** לעדכן את `content/site.json`: שם, טלפון, אזור, שעות
-- [ ] 0.3 **(ד)** לאסוף תצלומים וסרטונים לפי `docs/05-media-plan.md` אל `media/`
+- [ ] 0.3 **(ד)** לאסוף תצלומים וסרטונים לפי `docs/05-media-plan.md` אל `public/media/`
 - [ ] 0.4 **(ד)** לאסוף ביקורות אמיתיות ואישורי פרסום
 - [ ] 0.5 לפתוח מאגר GitHub ופרויקט Vercel, לחבר דומיין
 
 **תנאי סיום:** `site.json` בלי `[למלא]` בשדות החובה. (אפשר להתחיל בשלב 1 במקביל.)
 
 ## שלב 1 · תשתית
-- [ ] 1.1 ליצור פרויקט Next.js (App Router, TypeScript) עם Tailwind
-- [ ] 1.2 להעתיק את `design/tokens.css` אל `styles/` ולחבר את הטוקנים ל-Tailwind
-- [ ] 1.3 להגדיר פונטים ב-`next/font` (Karantina, Heebo, Frank Ruhl Libre, Miriam Libre)
-- [ ] 1.4 `layout.tsx`: `lang="he" dir="rtl"`, קישור "דלג לתוכן", metadata בסיסי
-- [ ] 1.5 להעביר את `content/*.json` ולהגדיר טיפוסי TypeScript לכל קובץ
-- [ ] 1.6 `lib/contact.ts`: בניית קישורי `tel:` ו-`wa.me` מתוך `site.json`
-- [ ] 1.7 ESLint, Prettier, Playwright, axe-core
+- [x] 1.1 ליצור פרויקט Next.js (App Router, TypeScript) עם Tailwind
+- [x] 1.2 להעתיק את `design/tokens.css` אל `styles/` ולחבר את הטוקנים ל-Tailwind
+- [x] 1.3 להגדיר פונטים ב-`next/font` (Karantina, Heebo, Frank Ruhl Libre, Miriam Libre)
+- [x] 1.4 `layout.tsx`: `lang="he" dir="rtl"`, קישור "דלג לתוכן", metadata בסיסי
+- [x] 1.5 להעביר את `content/*.json` ולהגדיר טיפוסי TypeScript לכל קובץ
+- [x] 1.6 `lib/contact.ts`: בניית קישורי `tel:` ו-`wa.me` מתוך `site.json`
+- [x] 1.7 ESLint, Prettier, Playwright, axe-core
 - [ ] 1.8 פריסה ראשונה ל-Vercel (עמוד ריק עם הפונטים והרקע)
 
 **תנאי סיום:** האתר עולה ב-Vercel, RTL תקין, הפונטים נטענים.

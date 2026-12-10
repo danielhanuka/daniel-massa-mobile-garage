@@ -12,3 +12,5 @@ tasks/
 prompts/
 design/
 *.md
+# Verbatim copy of design/tokens.css (checked by npm run lint)
+styles/tokens.css

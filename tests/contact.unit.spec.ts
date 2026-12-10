@@ -43,6 +43,15 @@ test.describe("contact links", () => {
     expect(whatsappHref()).toBe(`https://wa.me/${DEV_PLACEHOLDER_CONTACT.whatsappE164}`);
   });
 
+  test("real numbers from site.json win over the dev placeholder", () => {
+    test.skip(isMissing(site.phoneE164), "site.json has no real number yet");
+    process.env[FLAG] = "1";
+    expect(telHref()).toBe(`tel:${site.phoneE164.replace(/[^\d+]/g, "")}`);
+    expect(phoneDisplay()).toBe(site.phoneDisplay);
+    delete process.env[FLAG];
+    expect(telHref()).not.toBeNull();
+  });
+
   test("WhatsApp text gets the suffix and is URL-encoded", () => {
     process.env[FLAG] = "1";
     const href = whatsappHref("היי דניאל, יש לי פנצ'ר.");

@@ -98,6 +98,8 @@
   /* Layout constants */
   --touch-min: 44px;
   --emergency-bar-h: 64px;
+  --emergency-btn-h: 56px;         /* buttons inside the emergency bar */
+  --press-lift: 2px;               /* how far the primary sticker button rises on hover */
   --header-h: 64px;
 
   /* Z layers */

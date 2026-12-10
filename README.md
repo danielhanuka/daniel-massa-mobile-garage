@@ -27,13 +27,31 @@
 | `CLAUDE.md` / `AGENTS.md` | הוראות קבועות לסוכן קוד שעובד בתיקייה |
 | `design/tokens.css` | משתני העיצוב, מוכנים לשימוש |
 | `content/*.json` | נתוני האתר: פרטי עסק, שירותים, ביקורות, שאלות נפוצות |
-| `media/` | תיקיות ריקות לתמונות ולסרטונים שלך |
+| `public/media/` | תיקיות ריקות לתמונות ולסרטונים שלך |
+| `docs/09-dev-conventions.md` | מוסכמות פיתוח: טוקנים ב-Tailwind, תוכן, קישורי קשר, RTL |
 
 ## איך מתחילים
 
 1. למלא את `docs/08-open-questions.md` ולעדכן את `content/site.json` (שם העסק, טלפון, אזור שירות, שעות).
-2. להעתיק תמונות וסרטונים לתיקיות `media/` לפי `docs/05-media-plan.md`.
+2. להעתיק תמונות וסרטונים לתיקיות `public/media/` לפי `docs/05-media-plan.md`.
 3. לפתוח את התיקייה בכלי הפיתוח ולהדביק את `prompts/build-prompt.md`, או לעבוד לפי `tasks/TASKS.md` משלב 0.
+
+## פיתוח מקומי
+
+דרוש Node.js 20 ומעלה.
+
+```bash
+npm install
+npm run dev          # שרת פיתוח: http://localhost:3000
+npm run build        # בנייה לייצור
+npm run start        # הרצת הבנייה
+npm run lint         # ESLint + בדיקה ש-styles/tokens.css זהה ל-design/tokens.css
+npm run format       # Prettier (כולל מיון מחלקות Tailwind)
+npx playwright test  # בונה, מריץ על פורט 3100 ובודק ב-375px ובדסקטופ (כולל axe)
+```
+
+- `.env.development` (נשמר במאגר, בלי סודות) מפעיל בשרת הפיתוח בלבד מספר טלפון מזויף (050-0000000) כשהמספר ב-`site.json` חסר. בבנייה לייצור הוא לא נטען.
+- מוסכמות קוד, שמות המחלקות של הטוקנים ועבודה עם התוכן: `docs/09-dev-conventions.md`.
 
 ## מה מסומן כחסר
 

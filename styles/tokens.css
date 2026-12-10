@@ -3,17 +3,17 @@
 
 :root {
   /* Colour: flat paper stock, no gradients */
-  --paper: #f6efe0; /* main background, cream cardstock */
-  --paper-2: #eadfc8; /* second sheet, cards */
-  --kraft: #c8a67a; /* kraft sections (ink text only) */
-  --ink: #1b1a18; /* text, rules, borders */
-  --ink-soft: #4a453e; /* secondary text, on --paper / --paper-2 only */
-  --signal: #c9371f; /* rescue red: stamps, emergency accents (white text allowed) */
-  --volt: #f2b91e; /* battery yellow: PRIMARY ACTION ONLY (ink text) */
-  --petrol: #1f4e79; /* overalls blue: links, focus ring (white text allowed) */
-  --mint: #9cc9b0; /* old-garage green: sticker fills, confirmations (ink text only) */
-  --white: #ffffff; /* photo borders, text on signal/petrol/ink */
-  --whatsapp: #0e6b4f; /* WhatsApp button fill (white text) */
+  --paper: #F6EFE0;        /* main background, cream cardstock */
+  --paper-2: #EADFC8;      /* second sheet, cards */
+  --kraft: #C8A67A;        /* kraft sections (ink text only) */
+  --ink: #1B1A18;          /* text, rules, borders */
+  --ink-soft: #4A453E;     /* secondary text, on --paper / --paper-2 only */
+  --signal: #C9371F;       /* rescue red: stamps, emergency accents (white text allowed) */
+  --volt: #F2B91E;         /* battery yellow: PRIMARY ACTION ONLY (ink text) */
+  --petrol: #1F4E79;       /* overalls blue: links, focus ring (white text allowed) */
+  --mint: #9CC9B0;         /* old-garage green: sticker fills, confirmations (ink text only) */
+  --white: #FFFFFF;        /* photo borders, text on signal/petrol/ink */
+  --whatsapp: #0E6B4F;     /* WhatsApp button fill (white text) */
 
   /* Semantic */
   --bg: var(--paper);
@@ -32,14 +32,14 @@
   --font-label: var(--font-miriam), "Miriam Libre", monospace;
 
   /* Type scale (mobile first; fluid up to desktop) */
-  --text-xs: 0.8125rem; /* 13px labels */
-  --text-sm: 0.9375rem; /* 15px */
-  --text-base: 1.0625rem; /* 17px body */
+  --text-xs: 0.8125rem;                              /* 13px labels */
+  --text-sm: 0.9375rem;                              /* 15px */
+  --text-base: 1.0625rem;                            /* 17px body */
   --text-lg: 1.25rem;
   --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
   --text-2xl: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);
   --text-3xl: clamp(3.5rem, 2.2rem + 6.5vw, 6.5rem);
-  --text-hero: clamp(4.5rem, 2.5rem + 10vw, 11rem); /* Karantina only */
+  --text-hero: clamp(4.5rem, 2.5rem + 10vw, 11rem);  /* Karantina only */
   --text-phone: clamp(2rem, 1.4rem + 3vw, 3.5rem);
 
   --leading-display: 0.86;
@@ -60,7 +60,7 @@
   --space-10: 8rem;
   --page-gutter: clamp(1rem, 4vw, 3rem);
   --content-max: 76rem;
-  --measure: 34rem; /* max line length for body text */
+  --measure: 34rem;                 /* max line length for body text */
 
   /* Radii: paper, not plastic */
   --radius-paper: 2px;
@@ -69,24 +69,24 @@
   /* Borders */
   --rule: 2px solid var(--ink);
   --rule-thick: 3px solid var(--ink);
-  --rule-dashed: 2px dashed var(--ink); /* tear / cut lines */
+  --rule-dashed: 2px dashed var(--ink);   /* tear / cut lines */
 
   /* Layer heights: shadow shows how far a sheet floats. One light, from above. */
   --lift-0: none;
-  --lift-1: 0 1px 0 rgb(27 26 24 / 0.1), 0 2px 4px rgb(27 26 24 / 0.1);
-  --lift-2: 0 2px 0 rgb(27 26 24 / 0.1), 0 6px 10px rgb(27 26 24 / 0.14);
-  --lift-3: 0 3px 0 rgb(27 26 24 / 0.1), 0 12px 20px rgb(27 26 24 / 0.18);
-  --lift-4: 0 4px 0 rgb(27 26 24 / 0.1), 0 22px 34px rgb(27 26 24 / 0.22);
-  --sticker-shadow: 4px 4px 0 var(--ink); /* hard offset for the primary button */
+  --lift-1: 0 1px 0 rgb(27 26 24 / 0.10), 0 2px 4px rgb(27 26 24 / 0.10);
+  --lift-2: 0 2px 0 rgb(27 26 24 / 0.10), 0 6px 10px rgb(27 26 24 / 0.14);
+  --lift-3: 0 3px 0 rgb(27 26 24 / 0.10), 0 12px 20px rgb(27 26 24 / 0.18);
+  --lift-4: 0 4px 0 rgb(27 26 24 / 0.10), 0 22px 34px rgb(27 26 24 / 0.22);
+  --sticker-shadow: 4px 4px 0 var(--ink);         /* hard offset for the primary button */
   --sticker-shadow-hover: 6px 6px 0 var(--ink);
 
   /* Tilt for collage pieces */
   --tilt-1: 1deg;
   --tilt-2: 2deg;
-  --tilt-3: 4deg; /* desktop only */
+  --tilt-3: 4deg;   /* desktop only */
 
   /* Motion */
-  --ease-paper: cubic-bezier(0.2, 0.9, 0.25, 1.15); /* crisp, slight spring */
+  --ease-paper: cubic-bezier(0.2, 0.9, 0.25, 1.15);   /* crisp, slight spring */
   --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
   --ease-fold: cubic-bezier(0.4, 0, 0.1, 1);
   --dur-press: 120ms;
@@ -98,6 +98,8 @@
   /* Layout constants */
   --touch-min: 44px;
   --emergency-bar-h: 64px;
+  --emergency-btn-h: 56px;         /* buttons inside the emergency bar */
+  --press-lift: 2px;               /* how far the primary sticker button rises on hover */
   --header-h: 64px;
 
   /* Z layers */
@@ -113,7 +115,7 @@
   :root {
     --dur-press: 0ms;
     --dur-hover: 0ms;
-    --dur-enter: 160ms; /* opacity only */
+    --dur-enter: 160ms;   /* opacity only */
     --dur-fold: 0ms;
     --stagger: 0ms;
     --ease-paper: linear;
