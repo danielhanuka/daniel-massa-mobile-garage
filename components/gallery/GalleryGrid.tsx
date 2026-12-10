@@ -116,14 +116,12 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) {
       dialog.showModal();
-      document.documentElement.style.overflow = "hidden";
     }
   };
 
   const close = useCallback(() => dialogRef.current?.close(), []);
 
   const handleClose = () => {
-    document.documentElement.style.overflow = "";
     const id = returnTo.current;
     setOpenIndex(null);
     if (id) triggerRefs.current.get(id)?.focus();
@@ -141,12 +139,16 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
     [photos],
   );
 
-  useEffect(
-    () => () => {
-      document.documentElement.style.overflow = "";
-    },
-    [],
-  );
+  // Lock page scroll while the lightbox is open.
+  const isOpen = openIndex != null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = "";
+    };
+  }, [isOpen]);
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
     const rtl = document.documentElement.dir !== "ltr";
@@ -287,7 +289,7 @@ export function GalleryGrid({ items }: { items: GalleryEntry[] }) {
           </div>
 
           <div
-            className="flex min-h-0 flex-1 items-center justify-center [container-type:size]"
+            className="[container-type:size] flex min-h-0 flex-1 items-center justify-center"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
           >

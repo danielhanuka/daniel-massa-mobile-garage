@@ -175,7 +175,7 @@ export default function AboutPage() {
                   tilt={i % 2 ? 2 : -2}
                   cut={((i % 3) + 1) as 1 | 2 | 3}
                   lift={3}
-                  className={cx("mx-auto w-full", i < 2 && "max-w-md")}
+                  className={cx("mx-auto w-full", i < 2 && "max-w-measure")}
                 />
                 <div
                   className={cx(
@@ -206,10 +206,7 @@ export default function AboutPage() {
 
       {/* Certifications */}
       {ownerTitle && (
-        <section
-          aria-labelledby="about-certs"
-          className="mx-auto max-w-content px-gutter py-9"
-        >
+        <section aria-labelledby="about-certs" className="mx-auto max-w-content px-gutter py-9">
           <div className="grid items-center gap-7 md:grid-cols-2">
             <div className="flex flex-col gap-5">
               <SectionHeader id="about-certs" label="תיק 04 · הסמכות" title="הסמכות" />
@@ -233,7 +230,7 @@ export default function AboutPage() {
                 alt=""
                 className="h-auto w-full"
               />
-              <CertifiedSticker className="absolute -bottom-4 start-0 w-1/3 -rotate-tilt-2 md:-start-4" />
+              <CertifiedSticker className="absolute start-0 -bottom-4 w-1/3 -rotate-tilt-2 md:-start-4" />
             </div>
           </div>
         </section>
@@ -288,7 +285,10 @@ export default function AboutPage() {
       {/* One action */}
       <section aria-labelledby="about-cta" className="mx-auto max-w-content px-gutter py-9">
         <div className="flex flex-col gap-5 bg-paper-2 p-6 shadow-lift-3 md:flex-row md:items-center md:justify-between md:p-8">
-          <h2 id="about-cta" className="max-w-measure font-display text-3xl leading-display text-ink">
+          <h2
+            id="about-cta"
+            className="max-w-measure font-display text-3xl leading-display text-ink"
+          >
             שמור את המספר. יום אחד תודה לי.
           </h2>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">

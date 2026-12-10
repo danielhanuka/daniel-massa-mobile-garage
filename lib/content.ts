@@ -176,3 +176,35 @@ export const completeFaq = faq.filter(
 export function mediaSrc(path: string): string {
   return path.startsWith("/") ? path : `/${path}`;
 }
+
+/* ------------------------------------------------------------------ */
+/* Service pages (task 4.2): full content for /services/[slug]          */
+/* Built on services.json; adds the longer text for each service page. */
+/* ------------------------------------------------------------------ */
+
+import servicePagesJson from "@/content/service-pages.json";
+
+export type ServicePage = {
+  slug: ServiceSlug;
+  /** Page h1: carries the main search phrase (docs/07-seo.md). */
+  h1: string;
+  /** <title> without the business name (the layout template adds it). */
+  seoTitle: string;
+  metaDescription: string;
+  /** Fuller explanation; the first paragraph carries the main phrase. */
+  explanation: string[];
+  /** Short paragraph introducing the signs list. */
+  signsNote: string;
+  /** One paragraph per entry of service.steps, same order. */
+  stepDetails: string[];
+  /** Extra safety tips, shown after service.untilArrival. */
+  safety: string[];
+  /** 2–3 service-specific questions. */
+  faq: FaqItem[];
+};
+
+export const servicePages: ServicePage[] = servicePagesJson as ServicePage[];
+
+export function getServicePage(slug: string): ServicePage | undefined {
+  return servicePages.find((p) => p.slug === slug);
+}

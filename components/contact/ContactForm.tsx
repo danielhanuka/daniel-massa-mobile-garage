@@ -89,7 +89,12 @@ export function ContactForm() {
   const stamp = decor["stamp-rect"];
 
   return (
-    <form noValidate onSubmit={onSubmit} aria-describedby="contact-form-note" className="flex flex-col gap-6">
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      aria-describedby="contact-form-note"
+      className="flex flex-col gap-6"
+    >
       <p id="contact-form-note" className="max-w-measure text-sm leading-body text-ink-soft">
         הפרטים נפתחים כהודעה מוכנה בוואטסאפ. שום דבר לא נשמר באתר.
       </p>

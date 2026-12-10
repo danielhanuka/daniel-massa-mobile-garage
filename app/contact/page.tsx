@@ -22,7 +22,10 @@ export default function ContactPage() {
 
   return (
     <div className="overflow-x-clip">
-      <section aria-labelledby="contact-title" className="mx-auto max-w-content px-gutter pt-7 pb-8">
+      <section
+        aria-labelledby="contact-title"
+        className="mx-auto max-w-content px-gutter pt-7 pb-8"
+      >
         <div className="flex flex-col gap-7">
           <SectionHeader
             as="h1"
@@ -58,9 +61,9 @@ export default function ContactPage() {
               height={clip.height}
               sizes="3rem"
               alt=""
-              className="pointer-events-none absolute -top-5 start-7 z-raised h-auto w-7 rotate-tilt-2"
+              className="pointer-events-none absolute start-7 -top-5 z-raised h-auto w-7 rotate-tilt-2"
             />
-            <div className="rotate-tilt-1 flex flex-col gap-6">
+            <div className="flex rotate-tilt-1 flex-col gap-6">
               <h2
                 id="contact-form-title"
                 className="font-display text-2xl leading-display text-ink rule-b"

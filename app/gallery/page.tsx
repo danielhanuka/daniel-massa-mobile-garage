@@ -20,59 +20,63 @@ export const metadata: Metadata = {
  * generic work photos (mood photos, no faces), captioned only with the kind
  * of work. Never a model, year or customer.
  */
-const FALLBACK: { key: keyof typeof photos; service?: ServiceSlug; caption?: string; alt: string }[] =
-  [
-    {
-      key: "service-battery",
-      service: "battery",
-      alt: "ידיים בכפפות מחברות כבל התנעה אדום למצבר של רכב",
-    },
-    {
-      key: "service-mobile-garage",
-      service: "mobile-garage",
-      alt: "רכב שירות לבן עם דלתות אחוריות פתוחות ומדפי ציוד",
-    },
-    {
-      key: "service-electrical",
-      service: "electrical",
-      alt: "ידיים בודקות קופסת פיוזים ברכב עם מודד חשמל",
-    },
-    {
-      key: "service-puncture",
-      service: "puncture",
-      alt: "ידיים מתקנות פנצ'ר בצמיג של רכב מורם על ג'ק",
-    },
-    {
-      key: "service-diagnostics",
-      service: "diagnostics",
-      alt: "יד מחזיקה מחשב דיאגנוסטיקה שמחובר לשקע מתחת להגה",
-    },
-    {
-      key: "service-wheel-change",
-      service: "wheel-change",
-      alt: "ידיים משחררות ברגי גלגל במפתח צלב, ולידן צמיג רזרבי",
-    },
-    {
-      key: "service-roadside-rescue",
-      service: "roadside-rescue",
-      alt: "משולש אזהרה על הכביש, ומאחוריו רכב תקוע ורכב שירות",
-    },
-    {
-      key: "service-wrong-fuel",
-      service: "wrong-fuel",
-      alt: "ידיים בכפפות שואבות דלק מפתח המכל אל ג'ריקן",
-    },
-    {
-      key: "service-immobilizer",
-      service: "immobilizer",
-      alt: "יד מקישה על קודנית ליד ההגה",
-    },
-    {
-      key: "tools-flatlay",
-      caption: "כלי העבודה",
-      alt: "כלי עבודה מסודרים על קרטון: מפתחות, בוקסות, צבתות, מודד חשמל וכבלי התנעה",
-    },
-  ];
+const FALLBACK: {
+  key: keyof typeof photos;
+  service?: ServiceSlug;
+  caption?: string;
+  alt: string;
+}[] = [
+  {
+    key: "service-battery",
+    service: "battery",
+    alt: "ידיים בכפפות מחברות כבל התנעה אדום למצבר של רכב",
+  },
+  {
+    key: "service-mobile-garage",
+    service: "mobile-garage",
+    alt: "רכב שירות לבן עם דלתות אחוריות פתוחות ומדפי ציוד",
+  },
+  {
+    key: "service-electrical",
+    service: "electrical",
+    alt: "ידיים בודקות קופסת פיוזים ברכב עם מודד חשמל",
+  },
+  {
+    key: "service-puncture",
+    service: "puncture",
+    alt: "ידיים מתקנות פנצ'ר בצמיג של רכב מורם על ג'ק",
+  },
+  {
+    key: "service-diagnostics",
+    service: "diagnostics",
+    alt: "יד מחזיקה מחשב דיאגנוסטיקה שמחובר לשקע מתחת להגה",
+  },
+  {
+    key: "service-wheel-change",
+    service: "wheel-change",
+    alt: "ידיים משחררות ברגי גלגל במפתח צלב, ולידן צמיג רזרבי",
+  },
+  {
+    key: "service-roadside-rescue",
+    service: "roadside-rescue",
+    alt: "משולש אזהרה על הכביש, ומאחוריו רכב תקוע ורכב שירות",
+  },
+  {
+    key: "service-wrong-fuel",
+    service: "wrong-fuel",
+    alt: "ידיים בכפפות שואבות דלק מפתח המכל אל ג'ריקן",
+  },
+  {
+    key: "service-immobilizer",
+    service: "immobilizer",
+    alt: "יד מקישה על קודנית ליד ההגה",
+  },
+  {
+    key: "tools-flatlay",
+    caption: "כלי העבודה",
+    alt: "כלי עבודה מסודרים על קרטון: מפתחות, בוקסות, צבתות, מודד חשמל וכבלי התנעה",
+  },
+];
 
 function realEntries(): GalleryEntry[] {
   return gallery
@@ -133,7 +137,7 @@ export default function GalleryPage() {
           {!hasReal && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -end-5 top-7 hidden w-1/3 max-w-sm rotate-tilt-2 md:block lg:-end-7"
+              className="pointer-events-none absolute -end-5 top-7 hidden w-1/3 rotate-tilt-2 md:block lg:-end-7"
             >
               <Image
                 src={illustrations["placeholder-car"].src}
@@ -193,25 +197,25 @@ export default function GalleryPage() {
 
       <section aria-labelledby="gallery-cta" className="mx-auto max-w-content px-gutter py-9">
         <Unfold>
-        <div className="relative flex flex-col gap-5 bg-paper-2 p-6 shadow-lift-3 md:flex-row md:items-end md:justify-between md:p-8">
-          <div className="flex flex-col gap-3">
-            <h2
-              id="gallery-cta"
-              className="max-w-measure font-display text-3xl leading-display text-ink"
-            >
-              שמור את המספר. יום אחד תודה לי.
-            </h2>
-            {instagram && (
-              <TextLink href={instagram} target="_blank" rel="noopener noreferrer">
-                עבודות אחרונות באינסטגרם
-              </TextLink>
-            )}
+          <div className="relative flex flex-col gap-5 bg-paper-2 p-6 shadow-lift-3 md:flex-row md:items-end md:justify-between md:p-8">
+            <div className="flex flex-col gap-3">
+              <h2
+                id="gallery-cta"
+                className="max-w-measure font-display text-3xl leading-display text-ink"
+              >
+                שמור את המספר. יום אחד תודה לי.
+              </h2>
+              {instagram && (
+                <TextLink href={instagram} target="_blank" rel="noopener noreferrer">
+                  עבודות אחרונות באינסטגרם
+                </TextLink>
+              )}
+            </div>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <CallButton source="gallery" size="lg" showNumber />
+              <WhatsAppButton source="gallery" label="וואטסאפ" variant="secondary" />
+            </div>
           </div>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <CallButton source="gallery" size="lg" showNumber />
-            <WhatsAppButton source="gallery" label="וואטסאפ" variant="secondary" />
-          </div>
-        </div>
         </Unfold>
       </section>
     </div>
