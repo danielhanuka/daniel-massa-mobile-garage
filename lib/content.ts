@@ -51,6 +51,7 @@ export type Site = {
     googleReviewLink: string;
     instagram: string;
     facebook: string;
+    facebookSecondary?: string;
     tiktok: string;
   };
   /** Appended to every prepared WhatsApp message. */
